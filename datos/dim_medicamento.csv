@@ -1,4 +1,4 @@
-id_produto,nome_medicamento,categoria_regulatoria,numero_registro_produto,data_vencimento_registro,numero_processo,classe_terapeutica,cod_empresa,empresa_detentora_registro,principio_ativo
+id_producto,nombre_medicamento,categoria_regulatoria,numero_registro_producto,fecha_vencimiento_registro,numero_proceso,clase_terapeutica,cod_empresa,empresa_titular_registro,principio_activo
 1,A SAÚDE DA MULHER,NOVO,102351059,2029-01-07,25351668917201032,ANTIESPASMODICOS E ANTICOLINERGICOS-ASSOC  MEDICAMENTOSAS,57507378000365,EMS S/A,EXTRATO FLUIDO DE CASCA DE LARANJA AMARGA +  EXTRATO FLUIDO DE PASSIFLORA ALATA +  SALICILATO DE SÓDIO +  TINTURA AGONIADA PLUMÉRIA
 2,AAS,SIMILAR,183260386,2029-01-12,25351411966201938,ANALGESICOS NAO NARCOTICOS,10588595001092,SANOFI MEDLEY FARMACÊUTICA LTDA.,ACIDO ACETILSALICILICO
 4,ABBA,SIMILAR,146820078,2029-01-03,25351385248201818,AGENTES ANTINEOPLÁSICOS,05035244000123,SUN FARMACÊUTICA DO BRASIL LTDA,ACETATO DE ABIRATERONA

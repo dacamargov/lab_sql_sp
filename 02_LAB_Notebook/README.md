@@ -1,48 +1,48 @@
 
 <img src="https://raw.githubusercontent.com/Databricks-BR/lab_sql/main/images/header_handson_sql.png">
 
-# Hands-On LAB 02 - Executando comandos pelo Notebook
+# Hands-On LAB 02 - Ejecutando comandos en el Notebook
 
-Treinamento Hands-on na plataforma Databricks com foco nas funcionalidades de Analytics (SQL, Query, DataViz, Genie).
+Entrenamiento Hands-on en la plataforma Databricks con enfoque en las funcionalidades de Analytics (SQL, Query, DataViz, Genie).
  </br> </br>
 
-## Objetivos do Exercício
+## Objetivos del Ejercicio
 
-Nesse exercício vamos importar um Notebook (em linguagem Python) para copiar as bases de dados no formato CSV (texto separado por vírgulas), que serão utilizados nos próximos exercícios.
+En este ejercicio vamos a importar un Notebook (en lenguaje Python) para copiar las bases de datos en formato CSV (texto separado por comas), que serán utilizados en los próximos ejercicios.
  </br>
 
 
-## Exercício 2:
+## Ejercicio 2:
 
-* Escolha a opção do MENU:  "Workspace", conforme figura abaixo.</br>
-* Selecione "Home".</br>
-* Clique nos 3 pontinhos do lado direito superior.</br>
-* Selecione a opção IMPORTAR.</br> </br>
+* Elija la opción del MENÚ: "Workspace", conforme la figura abajo.</br>
+* Seleccione "Home".</br>
+* Haga clic en los 3 puntos del lado derecho superior.</br>
+* Seleccione la opción IMPORTAR.</br> </br>
 
 <img src="https://github.com/CaduBettanim/lab_sql/blob/f6fc89784c7ac4b9ca21360269a547b237bca481/images/v3_lab02_1.png?raw=true">
 </br></br>
-Na janela de importação, clique na opção "**URL**".
+En la ventana de importación, haga clic en la opción "**URL**".
 
-No campo texto da URL, digite o endereço do LINK destacado abaixo:
+En el campo de texto de la URL, escriba la dirección del ENLACE destacado abajo:
 
 ``` html
-https://github.com/CaduBettanim/lab_sql/blob/main/02_LAB_Notebook/lab02_01_carga_csv.ipynb
+https://github.com/dacamargov/lab_sql/blob/main/02_LAB_Notebook/lab02_01_carga_csv.ipynb
 ```
-Conforme a figura abaixo:
+Conforme la figura abajo:
 </br></br>
 <img src="https://raw.githubusercontent.com/Databricks-BR/lab_sql/main/images/lab02_2.png" style="height: 250px;">>
 </br></br>
-* Altere a variável com o nome do seu login  (SCHEMA), conforme figura abaixo.
-* Não esqueça de tirar o caracter "#" (jogo da velha) da frente da linha.
-* Verifique se o Cluster (máquina virtual que executará o processo) está Atachada (barra superior ao lado do botão "Run All"). 
+* Modifique la variable con el nombre de su login (SCHEMA), conforme la imagen abajo.
+* No olvide quitar el carácter "#" (numeral) del inicio de la línea.
+* Verifique si el Cluster (máquina virtual que ejecutará el proceso) está Conectado (barra superior al lado del botón "Run All"). 
 </br></br>
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/v2_lab02_3.png?raw=true">
 </br></br>
-Execute os comandos do Notebook, clicando no botão "RUN ALL".
+Ejecute los comandos del Notebook, haciendo clic en el botón "RUN ALL".
 </br></br>
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/v2_lab02_4.png?raw=true">
 </br></br>
-Visualize os resultados no Catalog Explorer:
+Visualice los resultados en el Catalog Explorer:
 
 </br></br>
 <img src="https://github.com/CaduBettanim/lab_sql/blob/main/images/v3_lab02_5.png?raw=true">

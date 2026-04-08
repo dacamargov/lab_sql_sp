@@ -1,42 +1,42 @@
 <img src="https://raw.githubusercontent.com/Databricks-BR/lab_sql/main/images/header_handson_sql.png">
 
-# Hands-On LAB 07 - Funcionalidades de Generative AI no SQL
+# Hands-On LAB 07 - Funcionalidades de IA Generativa en SQL
 
-Treinamento Hands-on na plataforma Databricks com foco nas funcionalidades de Analytics (SQL, Query, Dask, DataViz, SQL end-point).
-
-
-## Exercício 07.01 - Sobre as Funcionalidades:
+Entrenamiento Hands-on en la plataforma Databricks con enfoque en las funcionalidades de Analytics (SQL, Query, Dask, DataViz, SQL end-point).
 
 
-Uma forma de aplicar os modelos de IA Generativa é utilizar as Databricks AI SQL Functions.
-
-Estas permitem a utilização de SQL, uma linguagem amplamente utiliza por analistas de dados e de negócio, para executar uma LLM sobre nossos bancos de dados corporativos. Com isso, também podemos criar novas tabelas com as informações extraídas para serem utilizadas em nossas análises mais facilmente.
-
-Existem funções nativas para executar tarefas pré-definidas ou enviar qualquer instrução desejada para ser executada. Seguem as descrições abaixo:
+## Ejercicio 07.01 - Sobre las Funcionalidades:
 
 
+Una forma de aplicar los modelos de IA Generativa es utilizar las Databricks AI SQL Functions.
 
-| Gen AI SQL Function | Descrição |
+Éstas permiten el uso de SQL, un lenguaje ampliamente utilizado por analistas de datos y de negocio, para ejecutar un LLM sobre nuestras bases de datos corporativas. Con esto, también podemos crear nuevas tablas con la información extraída para ser utilizada en nuestros análisis más fácilmente.
+
+Existen funciones nativas para ejecutar tareas predefinidas o enviar cualquier instrucción deseada para ser ejecutada. A continuación las descripciones:
+
+
+
+| Gen AI SQL Function | Descripción |
 | -- | -- |
-| [ai_analyze_sentiment](https://docs.databricks.com/pt/sql/language-manual/functions/ai_analyze_sentiment.html) | Análise de Sentimento |
-| [ai_classify](https://docs.databricks.com/pt/sql/language-manual/functions/ai_classify.html) | Classificação de Texto |
-| [ai_extract](https://docs.databricks.com/pt/sql/language-manual/functions/ai_extract.html) | Extração de Termos |
-| [ai_fix_grammar](https://docs.databricks.com/pt/sql/language-manual/functions/ai_fix_grammar.html) | Correção de Gramática |
-| [ai_gen](https://docs.databricks.com/pt/sql/language-manual/functions/ai_gen.html) | Geração de Textos | 
-| [ai_mask](https://docs.databricks.com/pt/sql/language-manual/functions/ai_mask.html) | Marcaramento de dados sensíveis |
-| [ai_query](https://docs.databricks.com/pt/sql/language-manual/functions/ai_query.html) | Consultas Gen Ai |
-| [ai_similarity](https://docs.databricks.com/pt/sql/language-manual/functions/ai_similarity.html) | Análise de Similaridade |
-| [ai_summarize](https://docs.databricks.com/pt/sql/language-manual/functions/ai_summarize.html) | Sumarização de Textos |
-| [ai_translate](https://docs.databricks.com/pt/sql/language-manual/functions/ai_translate.html) | Tradução de Textos |
+| [ai_analyze_sentiment](https://docs.databricks.com/pt/sql/language-manual/functions/ai_analyze_sentiment.html) | Análisis de Sentimiento |
+| [ai_classify](https://docs.databricks.com/pt/sql/language-manual/functions/ai_classify.html) | Clasificación de Texto |
+| [ai_extract](https://docs.databricks.com/pt/sql/language-manual/functions/ai_extract.html) | Extracción de Términos |
+| [ai_fix_grammar](https://docs.databricks.com/pt/sql/language-manual/functions/ai_fix_grammar.html) | Corrección de Gramática |
+| [ai_gen](https://docs.databricks.com/pt/sql/language-manual/functions/ai_gen.html) | Generación de Textos | 
+| [ai_mask](https://docs.databricks.com/pt/sql/language-manual/functions/ai_mask.html) | Enmascaramiento de datos sensibles |
+| [ai_query](https://docs.databricks.com/pt/sql/language-manual/functions/ai_query.html) | Consultas Gen AI |
+| [ai_similarity](https://docs.databricks.com/pt/sql/language-manual/functions/ai_similarity.html) | Análisis de Similitud |
+| [ai_summarize](https://docs.databricks.com/pt/sql/language-manual/functions/ai_summarize.html) | Resumen de Textos |
+| [ai_translate](https://docs.databricks.com/pt/sql/language-manual/functions/ai_translate.html) | Traducción de Textos |
 
 
 </br></br>
-Para esse exercício, vamos explorar as funcionalidades citadas,  conforme exemplo abaixo:
+Para este ejercicio, vamos a explorar las funcionalidades mencionadas, conforme el ejemplo abajo:
 
 **ai_translate**
 ``` md
 SELECT texto as original, 
-       ai_translate(texto, 'br') as traducao
+       ai_translate(texto, 'es') as traduccion
   FROM (select 'Hello, how are you?' as texto)
 ;
 ```
@@ -46,7 +46,7 @@ SELECT texto as original,
 
 ``` md
 SELECT ai_extract(
-    'Envie um email para jane.doe@example.com sobre a reunião que marcamos as 10am.',
+    'Envíe un email a jane.doe@example.com sobre la reunión que agendamos a las 10am.',
     array('email', 'time')
   );
 ```
@@ -55,38 +55,38 @@ SELECT ai_extract(
 ``` md
 
 SELECT ai_mask(
-    'Me chamo Flavio Da Silva. Entre em contato comigo no 555-1234 ou nos visite na Av.Paulista, 1000',
+    'Me llamo Flavio Da Silva. Contácteme al 555-1234 o visítenos en Av.Paulista, 1000',
     array('phone', 'address')
 );
 ```
 
 **ai_gen**
 ``` md
-SELECT principio_ativo
-     , ai_gen(concat('forneça mais detalhes de como o medicamento ',principio_ativo,' atua no organismo de uma pessoa adulta. Forneça um texto de até 50 palavras')) 
-  FROM dbacademy.<seu_database>.dim_medicamento 
+SELECT principio_activo
+     , ai_gen(concat('proporcione más detalles de cómo el medicamento ',principio_activo,' actúa en el organismo de una persona adulta. Proporcione un texto de hasta 50 palabras')) 
+  FROM dbacademy.<su_database>.dim_medicamento 
  LIMIT 10
  ;
 ```
 
-Agora vamos pegar nossa tabela de medicamentos,</br> 
-criar uma nova coluna atribuindo comentários a cada medicamento de forma aleatória  usando a função **ai_gen** </br>
-e depois criar uma nova coluna com a análise de sentimento da coluna de comentários usando a função **ai_analyze_sentiment**.
+Ahora vamos a tomar nuestra tabla de medicamentos,</br> 
+crear una nueva columna asignando comentarios a cada medicamento de forma aleatoria usando la función **ai_gen** </br>
+y después crear una nueva columna con el análisis de sentimiento de la columna de comentarios usando la función **ai_analyze_sentiment**.
 
 ``` md
 WITH 
-sizing AS (SELECT * FROM dbacademy.<seu_database>.dim_medicamento LIMIT 10),
+sizing AS (SELECT * FROM dbacademy.<su_database>.dim_medicamento LIMIT 10),
 comentarios AS (
     SELECT
     CASE
-            WHEN rand() > 0.5 THEN ai_gen(CONCAT('Escreva em português um comentário positivo sobre o medicamento: ', nome_medicamento))
-            ELSE ai_gen(CONCAT('Invente em português um comentário negativo sobre o medicamento', nome_medicamento,'. Esse medicamento nao existe. seja criativo'))
+            WHEN rand() > 0.5 THEN ai_gen(CONCAT('Escribe en español un comentario positivo sobre el medicamento: ', nombre_medicamento))
+            ELSE ai_gen(CONCAT('Inventa en español un comentario negativo sobre el medicamento ', nombre_medicamento,'. Este medicamento no existe. Sé creativo'))
     END AS medicamento_review
     FROM sizing
 )
     SELECT
     *,
-    ai_analyze_sentiment(medicamento_review) AS sentimento_review
+    ai_analyze_sentiment(medicamento_review) AS sentimiento_review
     FROM comentarios;
 ```
 

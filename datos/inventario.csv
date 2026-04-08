@@ -1,4 +1,4 @@
-id_estoque,data_estoque,id_produto,estoque
+id_inventario,fecha_inventario,id_producto,inventario
 8444859801270880168,2021-06-02,1436,0.0
 8662383461905949519,2021-11-09,1903,0.0
 3586384286295731498,2022-05-09,3641,0.0

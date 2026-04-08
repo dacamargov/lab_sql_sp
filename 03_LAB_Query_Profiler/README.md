@@ -1,77 +1,77 @@
 
 <img src="https://raw.githubusercontent.com/Databricks-BR/lab_sql/main/images/header_handson_sql.png">
 
-# Hands-On LAB 03 - Explorando o Query Profiler 
+# Hands-On LAB 03 - Explorando el Query Profiler 
 
-Treinamento Hands-on na plataforma Databricks com foco nas funcionalidades de Analytics (SQL, Query, DataViz, Genie).
+Entrenamiento Hands-on en la plataforma Databricks con enfoque en las funcionalidades de Analytics (SQL, Query, DataViz, Genie).
 
 
-## Objetivos do Exercício
+## Objetivos del Ejercicio
 
-O objetivo desse laboratório é explorar as funcionalidade de plano de execução das consultas (Query Profiler). Sabendo identificar os gargalos e oportunidades de melhoria de desempenho. </br>
+El objetivo de este laboratorio es explorar las funcionalidades de plan de ejecución de las consultas (Query Profiler). Sabiendo identificar los cuellos de botella y oportunidades de mejora de rendimiento. </br>
 </br>
 
 
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/modelagem.png?raw=true">
 
-Vamos utilizar o "Editor SQL".
+Vamos a utilizar el "Editor SQL".
 
-## Exercício 03.01 - Criação da Query
+## Ejercicio 03.01 - Creación de la Query
 
 ``` sql
-CREATE OR REPLACE TABLE big_table AS
+CREATE OR REPLACE TABLE tabla_grande AS
 SELECT 
-  ve.id_loja AS id_loja,
-  lo.cod AS codigo_loja,
-  lo.varejista AS varejista,
-  lo.xpto AS nome_da_loja,
-  lo.tipo AS tipo_de_loja,
-  lo.cep AS cep,
+  ve.id_tienda AS id_tienda,
+  lo.cod AS codigo_tienda,
+  lo.minorista AS minorista,
+  lo.xpto AS nombre_tienda,
+  lo.tipo AS tipo_tienda,
+  lo.codigo_postal AS codigo_postal,
   lo.lat_long AS lat_long,
-  ve.id_produto AS id_produto,
-  me.nome_medicamento AS nome_medicamento,
+  ve.id_producto AS id_producto,
+  me.nombre_medicamento AS nombre_medicamento,
   me.categoria_regulatoria AS categoria_regulatoria,
-  me.numero_registro_produto AS numero_registro_produto,
-  me.data_vencimento_registro AS data_vencimento_registro,
-  me.numero_processo AS numero_processo,
-  me.classe_terapeutica AS classe_terapeutica,
+  me.numero_registro_producto AS numero_registro_producto,
+  me.fecha_vencimiento_registro AS fecha_vencimiento_registro,
+  me.numero_proceso AS numero_proceso,
+  me.clase_terapeutica AS clase_terapeutica,
   me.cod_empresa AS cod_empresa,
-  me.empresa_detentora_registro AS empresa_detentora_registro,
-  me.principio_ativo AS principio_ativo,
-  es.id_estoque AS id_estoque,
-  es.data_estoque AS data_estoque,
-  es.estoque AS quantidade_estoque,
-  ve.id_venda AS id_venda,
-  ve.dt_venda AS data_venda,
-  ve.qt_venda AS quantidade_venda,
-  ve.vl_venda AS vl_venda
-FROM vendas ve
-LEFT JOIN dim_loja lo
-  ON ve.id_loja = lo.cod
+  me.empresa_titular_registro AS empresa_titular_registro,
+  me.principio_activo AS principio_activo,
+  es.id_inventario AS id_inventario,
+  es.fecha_inventario AS fecha_inventario,
+  es.inventario AS cantidad_inventario,
+  ve.id_venta AS id_venta,
+  ve.dt_venta AS fecha_venta,
+  ve.qt_venta AS cantidad_venta,
+  ve.vl_venta AS vl_venta
+FROM ventas ve
+LEFT JOIN dim_tienda lo
+  ON ve.id_tienda = lo.cod
 LEFT JOIN dim_medicamento me
-  ON ve.id_produto = me.id_produto
-LEFT JOIN estoque es
-  ON me.id_produto = es.id_produto
+  ON ve.id_producto = me.id_producto
+LEFT JOIN inventario es
+  ON me.id_producto = es.id_producto
 
 ```
 
-## Exercício 03.02 - Visualizando o Histórico de execução das Consultas
+## Ejercicio 03.02 - Visualizando el Historial de ejecución de las Consultas
 
 
-No Menu, escolha a opção "Query History"
+En el Menú, elija la opción "Query History"
 
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/v2_lab03_1.png?raw=true" style="height: 300px;">
 
-Filtre as Consultas (p.ex.  Selecione suas próprias Queries):
+Filtre las Consultas (por ejemplo, seleccione sus propias Queries):
 
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/v2_lab03_2.png?raw=true">
 
-## Exercício 03.03 - Analisando o Query Profiler
+## Ejercicio 03.03 - Analizando el Query Profiler
 
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/v2_lab03_3.png?raw=true" style="height: 400px;">
 
 
-## Exercício 03.04 - Analisando o Plano de Execução
+## Ejercicio 03.04 - Analizando el Plan de Ejecución
 
 <img src="https://github.com/Gabriel-Rangel/lab_sql/blob/main/images/v2_lab03_4.png?raw=true" style="height: 300px;">
 
